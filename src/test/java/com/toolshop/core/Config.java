@@ -2,15 +2,16 @@ package com.toolshop.core;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Locale;
 import java.util.Properties;
 
 public final class Config {
-    private static final Properties PROPS = load();
+    private static final String ENV = System.getProperty("env", "public");
+    private static final Properties PROPS = load(ENV);
 
     private Config() {}
 
-    private static Properties load(){
-        String env = System.getProperty("env","public");
+    private static Properties load(String env){
         String file = "env/" + env + ".properties";
         Properties props = new Properties();
         try(InputStream in = Config.class.getClassLoader().getResourceAsStream(file)) {
@@ -25,11 +26,17 @@ public final class Config {
     }
 
     public static String get(String key){
-        String value = System.getProperty(key, PROPS.getProperty(key));
+        String value = System.getProperty(key);
+        if(value == null) value = System.getenv(envVarName(key));
+        if(value == null) value = PROPS.getProperty(key);
         if(value == null){
             throw new IllegalStateException("Missing config: " + key);
         }
         return value;
+    }
+
+    static String envVarName(String key){
+        return key.replaceAll("([a-z0-9])([A-Z])", "$1_$2").toUpperCase(Locale.ROOT);
     }
 
     public static String baseUrl()   { return get("baseUrl"); }
