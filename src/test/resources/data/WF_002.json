@@ -1,0 +1,25 @@
+[
+  {
+    "id": "TD_004",
+    "description": "Three hand tools",
+    "items": [
+      { "product": "Combination Pliers", "quantity": 2 },
+      { "product": "Wood Saw",           "quantity": 1 },
+      { "product": "Adjustable Wrench",  "quantity": 3 }
+    ],
+    "update": { "product": "Wood Saw", "quantity": 4 },
+    "remove": "Combination Pliers"
+  },
+  {
+    "id": "TD_005",
+    "description": "Five mixed products",
+    "items": [
+      { "product": "Hammer",          "quantity": 1 },
+      { "product": "Screws",          "quantity": 10 },
+      { "product": "Safety Goggles",  "quantity": 1 },
+      { "product": "Sheet Sander",    "quantity": 1 }
+    ],
+    "update": { "product": "Screws", "quantity": 25 },
+    "remove": "Safety Goggles"
+  }
+]

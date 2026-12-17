@@ -1,0 +1,5 @@
+[
+  { "id": "TD_001", "keyword": "hammer", "category": "Hammer", "brand": "ForgeFlex Tools",      "minPrice": 10, "maxPrice": 20,  "minMatches": 2 },
+  { "id": "TD_002", "keyword": "pliers", "category": "Pliers", "brand": "MightyCraft Hardware", "minPrice": 1,  "maxPrice": 50,  "minMatches": 1 },
+  { "id": "TD_003", "keyword": "drill",  "category": "Drill",  "brand": "ForgeFlex Tools",      "minPrice": 60, "maxPrice": 130, "minMatches": 2 }
+]
