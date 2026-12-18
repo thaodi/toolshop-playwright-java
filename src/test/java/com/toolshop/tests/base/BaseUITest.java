@@ -18,10 +18,19 @@ public abstract class BaseUITest {
     protected Page page;
 
     @BeforeEach
-    void openContext(){
+    void openContext() {
+        newContext();
+    }
+
+    protected void restartContext() {
+        context.close();
+        newContext();
+    }
+
+    private void newContext() {
         context = BrowserManager.browser().newContext(new Browser.NewContextOptions().setBaseURL(Config.baseUrl()));
         context.setDefaultTimeout(Config.timeoutMs());
-        context.tracing().start(new Tracing.StartOptions().setScreenshots(true).setAriaSnapshots(true));
+        context.tracing().start(new Tracing.StartOptions().setScreenshots(true).setSnapshots(true));
         page = context.newPage();
     }
 

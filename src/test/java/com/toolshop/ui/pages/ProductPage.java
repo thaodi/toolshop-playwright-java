@@ -2,6 +2,7 @@ package com.toolshop.ui.pages;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.Response;
 import com.microsoft.playwright.options.AriaRole;
 import com.toolshop.core.Money;
 
@@ -16,15 +17,21 @@ public class ProductPage {
 
     public Locator productName() { return page.getByTestId("product-name"); }
     public Locator productPrice() { return page.getByTestId("unit-price"); }
+    public Locator productDescription() { return page.getByTestId("product-description"); }
     public Locator quantityInput() { return page.getByTestId("quantity"); }
     public Locator addToCartBtn() { return page.getByTestId("add-to-cart"); }
-    public Locator successMessage() { return page.getByRole(AriaRole.ALERT); }
+    public Locator toastMessage() { return page.getByRole(AriaRole.ALERT); }
     public Locator cartQuantityBtn() { return page.getByTestId("cart-quantity"); }
+    public Locator addToFavouriteBtn() { return page.getByTestId("add-to-favorites"); };
 
     public String productNameTxt(){
-        String text = page.getByTestId("product-name").innerText();
-        return text.split("\n")[0].trim();
+        return productName().innerText().split("\n")[0].trim();
     }
+
+    public String productDescriptionTxt(){
+        return productDescription().innerText().trim();
+    }
+
     public BigDecimal unitPrice() {
         return Money.parse(productPrice().innerText());
     }
@@ -39,12 +46,13 @@ public class ProductPage {
         return this;
     }
 
-    public int getNumberProductInCart(){
-        return Integer.parseInt(cartQuantityBtn().innerText());
-    }
-
     public ProductPage openCart(){
         cartQuantityBtn().click();
         return this;
+    }
+
+    public Response addToFavourite(){
+        Response res = page.waitForResponse(r -> r.url().endsWith("/favorites") && r.request().method().equals("POST"), () -> addToFavouriteBtn().click());
+        return res;
     }
 }
