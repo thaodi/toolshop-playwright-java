@@ -111,6 +111,29 @@ Dependency direction: `tests -> workflows -> ui / api -> core`. `ui` and
 | `buggy` | with-bugs.practicesoftwaretesting.com | has deliberate bugs: failures here can be **real findings** |
 | `local` | Docker Toolshop | file is incomplete: pass `-DbaseUrl` and `-DapiUrl` |
 
+## Exploring the UI with Playwright MCP
+`.mcp.json` registers the Playwright MCP server (`@playwright/mcp`, pinned)
+with `--test-id-attribute data-test`, Java codegen and output in
+`target/playwright-mcp/`. Locally it opens a visible browser; in the cloud
+environment `PLAYWRIGHT_MCP_HEADLESS`, `PLAYWRIGHT_MCP_SANDBOX=false` and
+`PLAYWRIGHT_MCP_EXECUTABLE_PATH` make it run headless in the container.
+
+Use it to **explore before writing code**, for example for a new workflow:
+1. Walk the business steps of the spec in the browser (navigate, click, fill)
+   and take `browser_snapshot` after the page settles (`browser_wait_for`).
+2. Read locators from the snapshot (role + name) and the `data-test`
+   attributes; note which requests fire (`browser_network_requests`) so page
+   methods can wait on them.
+3. Write or extend Page Objects / components by hand, following the
+   conventions above. The Java that MCP prints is a draft for discovery
+   only: never paste it into tests (it uses positions, `ref`s and no waits).
+4. Record observed behavior that differs from the spec (the plan asks for
+   it) instead of assuming.
+
+MCP is for exploration and debugging (reproducing a failing step); test
+pass/fail is always decided by the Maven/JUnit suite. Keep browsing of the
+public demo modest.
+
 ## Rules for AI agents
 - Read the related page/client/test before writing new ones; reuse and
   extend instead of duplicating.
