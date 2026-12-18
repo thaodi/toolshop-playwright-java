@@ -20,7 +20,17 @@ mvn test -Dtest=AT001_HomePageSmokeTest            # one class
 mvn test -Dtest='WF002*'                           # pattern
 mvn test -Dgroups=smoke                            # by @Tag (smoke | workflow)
 mvn test -Dheadless=true -DbaseUrl=http://localhost:4200
+mvn test -Dproxy=http://host:port -DproxyBypass=localhost   # behind a proxy
+mvn exec:java -e -D exec.mainClass=com.microsoft.playwright.CLI -D exec.args="install chromium"
 ```
+The last command downloads the browser build matching the Playwright
+version in `pom.xml`; run it when a test fails with "Executable doesn't exist".
+
+`proxy`/`proxyBypass` are optional; unset means a direct connection. Browser
+and API contexts both use them. In a sandboxed agent container (e.g. Claude
+Code on the web) the API tests need `-Dproxy="$HTTPS_PROXY"`, because
+Playwright's `APIRequestContext` does not read proxy environment variables.
+Always create API contexts with `BrowserManager.newApiContext()`.
 Config lookup order (`core/Config`): `-Dkey` > env var (`baseUrl` ->
 `BASE_URL`) > `src/test/resources/env/<env>.properties`.
 Evidence of failed UI tests: `target/evidence/<testMethod>/failure.png` and
@@ -120,8 +130,8 @@ Dependency direction: `tests -> workflows -> ui / api -> core`. `ui` and
 - `BrowserManager.close()` calls `browser()`/`playwright()`, which lazily
   create instances, so it launches a browser just to close it (e.g. in
   `BaseAPITest`).
-- `WF001` and `WF003` build their own `APIRequestContext` instead of sharing
-  a helper with `BaseAPITest`.
+- `FailureEvidence` names the folder after the test method only, so the
+  datasets of a parameterized test overwrite each other's evidence.
 - `WF002` step 15 (verify cart after refresh) has no assertions yet; the
   method declares an unused `throws InterruptedException`.
 - `WF003` has no `@Tag` and registers users with a real-looking

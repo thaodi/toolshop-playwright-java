@@ -4,7 +4,6 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.reflect.TypeToken;
-import com.microsoft.playwright.APIRequest;
 import com.microsoft.playwright.APIRequestContext;
 import com.microsoft.playwright.APIResponse;
 import com.microsoft.playwright.Locator;
@@ -13,7 +12,6 @@ import com.toolshop.api.clients.UserClient;
 import com.toolshop.api.models.Address;
 import com.toolshop.api.models.Customer;
 import com.toolshop.core.BrowserManager;
-import com.toolshop.core.Config;
 import com.toolshop.data.DatasetLoader;
 import com.toolshop.data.FavoriteData;
 import com.toolshop.data.Favourite;
@@ -47,8 +45,7 @@ public class WF003_CustomerFavoritesTest extends BaseUITest {
     // Step 1: register a unique customer through the API
     @BeforeEach
     void createCustomer() {
-        api = BrowserManager.playwright().request().newContext(
-                new APIRequest.NewContextOptions().setBaseURL(Config.apiUrl()));
+        api = BrowserManager.newApiContext();
         String email = "thaodi." + System.currentTimeMillis() + "@gmail.com";
         customer = new Customer("1", "Thao", "Nguyen", email,
                 new Address("50 Vo Van Kiet", "Ho Chi Minh", "HCM", "Vietnam"), "Ts@2026Pass!");

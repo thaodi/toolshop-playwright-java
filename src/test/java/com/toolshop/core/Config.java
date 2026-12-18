@@ -3,6 +3,7 @@ package com.toolshop.core;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.Properties;
 
 public final class Config {
@@ -26,13 +27,15 @@ public final class Config {
     }
 
     public static String get(String key){
+        return find(key).orElseThrow(() -> new IllegalStateException("Missing config: " + key));
+    }
+
+    /** Optional value: empty when the key is not set anywhere or is blank. */
+    public static Optional<String> find(String key){
         String value = System.getProperty(key);
         if(value == null) value = System.getenv(envVarName(key));
         if(value == null) value = PROPS.getProperty(key);
-        if(value == null){
-            throw new IllegalStateException("Missing config: " + key);
-        }
-        return value;
+        return Optional.ofNullable(value).filter(v -> !v.isBlank());
     }
 
     static String envVarName(String key){
@@ -43,4 +46,8 @@ public final class Config {
     public static String apiUrl()    { return get("apiUrl"); }
     public static boolean headless() { return Boolean.parseBoolean(get("headless")); }
     public static double timeoutMs() { return Double.parseDouble(get("timeoutMs")); }
+    /** Proxy server such as http://host:port; not set = direct connection. */
+    public static Optional<String> proxy()       { return find("proxy"); }
+    /** Comma-separated hosts that skip the proxy, e.g. localhost,127.0.0.1 */
+    public static Optional<String> proxyBypass() { return find("proxyBypass"); }
 }

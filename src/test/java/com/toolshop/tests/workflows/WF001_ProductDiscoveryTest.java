@@ -3,12 +3,10 @@ package com.toolshop.tests.workflows;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.reflect.TypeToken;
-import com.microsoft.playwright.APIRequest;
 import com.microsoft.playwright.APIRequestContext;
 import com.microsoft.playwright.APIResponse;
 import com.toolshop.api.clients.ProductClient;
 import com.toolshop.core.BrowserManager;
-import com.toolshop.core.Config;
 import com.toolshop.data.DatasetLoader;
 import com.toolshop.data.SearchData;
 import com.toolshop.tests.base.BaseUITest;
@@ -32,8 +30,7 @@ public class WF001_ProductDiscoveryTest extends BaseUITest {
 
     @BeforeEach
     void openApi() {
-        api = BrowserManager.playwright().request().newContext(
-                new APIRequest.NewContextOptions().setBaseURL(Config.apiUrl()));
+        api = BrowserManager.newApiContext();
     }
 
     @AfterEach
