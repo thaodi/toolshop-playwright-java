@@ -28,7 +28,13 @@ public abstract class BaseUITest {
     }
 
     private void newContext() {
-        context = BrowserManager.browser().newContext(new Browser.NewContextOptions().setBaseURL(Config.baseUrl()));
+        Browser.NewContextOptions options = new Browser.NewContextOptions().setBaseURL(Config.baseUrl());
+        if (Config.headless()) {
+            options.setViewportSize(1920, 1080);
+        } else {
+            options.setViewportSize(null);
+        }
+        context = BrowserManager.browser().newContext(options);
         context.setDefaultTimeout(Config.timeoutMs());
         context.tracing().start(new Tracing.StartOptions().setScreenshots(true).setSnapshots(true));
         page = context.newPage();

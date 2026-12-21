@@ -25,6 +25,7 @@ import com.toolshop.ui.pages.LoginPage;
 import com.toolshop.ui.pages.ProductPage;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
@@ -39,6 +40,7 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@Tag("workflow")
 public class WF003_CustomerFavoritesTest extends BaseUITest {
     private APIRequestContext api;
     private Customer customer;

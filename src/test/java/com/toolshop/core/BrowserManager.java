@@ -4,6 +4,8 @@ import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserType;
 import com.microsoft.playwright.Playwright;
 
+import java.util.List;
+
 public final class BrowserManager {
     private static final ThreadLocal<Playwright> PLAYWRIGHT = new ThreadLocal<>();
     private static final ThreadLocal<Browser> BROWSER = new ThreadLocal<>();
@@ -20,8 +22,10 @@ public final class BrowserManager {
     }
 
     public static Browser browser(){
-        if(BROWSER.get() == null){
-            BROWSER.set(playwright().chromium().launch(new BrowserType.LaunchOptions().setHeadless(Config.headless())));
+        if (BROWSER.get() == null) {
+            BROWSER.set(playwright().chromium().launch(new BrowserType.LaunchOptions()
+                    .setHeadless(Config.headless())
+                    .setArgs(List.of("--start-maximized"))));
         }
         return BROWSER.get();
     }
