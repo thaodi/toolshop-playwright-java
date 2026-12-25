@@ -5,6 +5,7 @@ import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Response;
 import com.microsoft.playwright.options.AriaRole;
 import com.toolshop.core.Money;
+import com.toolshop.data.Card;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -27,8 +28,8 @@ public class HomePage {
     public Locator minBtnSlider() { return page.locator(".ngx-slider-pointer-min"); }
     public Locator maxBtnSlider() { return page.locator(".ngx-slider-pointer-max"); }
     public Locator paginationNextBtn() { return page.getByTestId("pagination-next"); }
-
-    public record Card(String name, BigDecimal price, boolean inStock) {}
+    public Locator comparisonBar() { return page.getByTestId("comparison-bar"); }
+    public Locator comparisonBtns() { return page.getByTestId("compare-btn"); }
 
     public HomePage open(){
         page.navigate("/");
@@ -59,6 +60,16 @@ public class HomePage {
     public HomePage setPriceRange(int min, int max){
         moveSlider(maxBtnSlider(), max);
         moveSlider(minBtnSlider(), min);
+        return this;
+    }
+
+    public Locator productCard(String name){
+        Locator title = productNames().getByText(name, new Locator.GetByTextOptions().setExact(true));
+        return productCards().filter(new Locator.FilterOptions().setHas(title));
+    }
+
+    public HomePage addProductToCompare(String name){
+        productCard(name).getByTestId("compare-btn").click();
         return this;
     }
 
@@ -97,10 +108,11 @@ public class HomePage {
     private List<Card> productOnThisPage(){
         List<Card> cards = new ArrayList<>();
         for(Locator card: productCards().all()){
+            String id = card.getAttribute("data-test").replace("product-", "");
             String name = card.getByTestId("product-name").innerText().trim();
             BigDecimal price = Money.parse(card.getByTestId("product-price").innerText());
             boolean inStock = card.getByTestId("out-of-stock").count() == 0;
-            cards.add(new Card(name, price, inStock));
+            cards.add(new Card(id, name, price, inStock));
         }
         return cards;
     }

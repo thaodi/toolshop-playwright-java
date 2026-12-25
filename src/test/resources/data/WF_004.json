@@ -1,0 +1,3 @@
+[
+  { "id": "TD_007", "keywords": ["pliers", "saw", "sander"], "selectionRule": "cheapestPerKeyword", "maxProducts": 4 }
+]

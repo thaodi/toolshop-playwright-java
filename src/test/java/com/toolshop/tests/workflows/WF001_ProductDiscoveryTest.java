@@ -11,6 +11,7 @@ import com.toolshop.core.BrowserManager;
 import com.toolshop.core.Config;
 import com.toolshop.data.DatasetLoader;
 import com.toolshop.data.SearchData;
+import com.toolshop.data.Card;
 import com.toolshop.tests.base.BaseUITest;
 import com.toolshop.ui.pages.HomePage;
 import com.toolshop.ui.pages.ProductPage;
@@ -63,13 +64,13 @@ public class WF001_ProductDiscoveryTest extends BaseUITest {
         return byName;
     }
 
-    private void checkEachCard(List<HomePage.Card> cards, SearchData data) {
+    private void checkEachCard(List<Card> cards, SearchData data) {
         Map<String, JsonObject> fromAPI = productsFromAPI(data.keyword());
         BigDecimal min = BigDecimal.valueOf(data.minPrice());
         BigDecimal max = BigDecimal.valueOf(data.maxPrice());
         BigDecimal previousPrice = BigDecimal.ZERO;
 
-        for (HomePage.Card card : cards) {
+        for (Card card : cards) {
             String name = card.name();
 
             assertTrue(name.toLowerCase().contains(data.keyword().toLowerCase()), name + " does not contain " + data.keyword());
@@ -86,8 +87,8 @@ public class WF001_ProductDiscoveryTest extends BaseUITest {
         }
     }
 
-    private HomePage.Card firstInStock(List<HomePage.Card> cards) {
-        for (HomePage.Card card : cards) {
+    private Card firstInStock(List<Card> cards) {
+        for (Card card : cards) {
             if (card.inStock()) {
                 return card;
             }
@@ -116,7 +117,7 @@ public class WF001_ProductDiscoveryTest extends BaseUITest {
         assertThat(homePage.filterCheckbox(data.brand())).isChecked();
 
         // Collect products from every page
-        List<HomePage.Card> cards = homePage.productOnAllPages();
+        List<Card> cards = homePage.productOnAllPages();
         assertEquals(homePage.resultCount(), cards.size(), "The number of products collected differs from the number displayed in the website.");
         assertTrue(cards.size() >= data.minMatches(), "At least " + data.minMatches() + " results required, actual: " + cards);
 
@@ -124,7 +125,7 @@ public class WF001_ProductDiscoveryTest extends BaseUITest {
         checkEachCard(cards, data);
 
         // Cheapest product in stock: detail page shows the same name and price
-        HomePage.Card cheapest = firstInStock(cards);
+        Card cheapest = firstInStock(cards);
 
         ProductPage product = homePage.openProduct(cheapest.name());
         assertEquals(cheapest.name(), product.productNameTxt(), "Product name on the detail page does not match the card");
