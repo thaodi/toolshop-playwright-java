@@ -32,3 +32,14 @@ src/test/resources/
   env/             public / local / buggy properties
   data/            JSON datasets (TD_xxx)
 ```
+**Status:** in progress (self-study project)
+
+## What is tested
+| Test | What it checks |
+|---|---|
+| AT_001 | The home page loads and shows products |
+| AT_002 | The product list API returns the correct status and fields |
+| WF_001 | Search and filters, and finding the cheapest product in stock |
+| WF_002 | Cart lines, quantities and total |
+| WF_003 | A customer's favourites are saved after signing out and in |
+| WF_004 | Product comparison matches the product list, API and detail page |
